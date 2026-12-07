@@ -1,341 +1,839 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalkulator Rapor XI IPS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Nilai Rapor | SMA Negeri 1 Bangkalan</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --pink: #ffb6c9;
+    --purple: #c8b6ff;
+    --blue: #b8ddff;
+    --dark: #51465f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #fff5f8;
+    color: var(--dark);
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #ffcfdf, #d9c8ff);
+    border-radius: 25px;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #d9b9d655;
+}
+
+.header h1 {
+    font-size: 25px;
+    font-weight: 900;
+    color: #59456d;
+}
+
+.header h2 {
+    font-size: 19px;
+    margin-top: 8px;
+}
+
+.header p {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.animals {
+    font-size: 43px;
+    margin-bottom: 12px;
+    letter-spacing: 8px;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 40px;
+    opacity: .4;
+}
+
+.deco1 { top: 10px; left: 15px; }
+.deco2 { bottom: 10px; right: 15px; }
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    margin-top: 22px;
+    box-shadow: 0 5px 20px #bfa5bc20;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: #9675bb;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #f1e3f3;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    background: #fffaff;
+    color: var(--dark);
+}
+
+input:focus {
+    border-color: #c8a9ef;
+}
+
+.mapel-card {
+    background: #fffaff;
+    border: 2px solid #f0e5fa;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.mapel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.mapel-header h3 {
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.tp-count {
+    background: #f0e5ff;
+    color: #8865b1;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.tp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.tp-item label {
+    font-size: 12px;
+    color: #907e9e;
+}
+
+.tp-item input {
+    padding: 10px;
+    text-align: center;
+    font-weight: 800;
+}
+
+.average {
+    margin-top: 13px;
+    background: #f5f0ff;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: right;
+    font-weight: 900;
+    color: #8965b3;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    min-width: 130px;
+    border: none;
+    border-radius: 13px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(.97);
+}
+
+.btn-calculate {
+    background: #c5a6ef;
+    color: white;
+}
+
+.btn-reset {
+    background: #ffd3df;
+    color: #9b526c;
+}
+
+.btn-print {
+    background: #b8dfff;
+    color: #476d96;
+}
+
+#result {
+    display: none;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.result-header .animal {
+    font-size: 55px;
+}
+
+.result-header h2 {
+    color: #9472bd;
+    font-size: 21px;
+}
+
+.student-info {
+    background: #fff4f8;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    line-height: 2;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 430px;
+}
+
+th {
+    background: #d9c8ff;
+    color: #59456d;
+    padding: 12px 8px;
+}
+
+td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #f0e5f3;
+    text-align: center;
+}
+
+td:first-child {
+    text-align: left;
+}
+
+.predikat {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.predikat-a {
+    background: #fff0ad;
+    color: #9b7100;
+}
+
+.predikat-b {
+    background: #d8f5dc;
+    color: #34804a;
+}
+
+.predikat-c {
+    background: #dcecff;
+    color: #386da5;
+}
+
+.predikat-d {
+    background: #ffe0e5;
+    color: #b94b64;
+}
+
+.total-box {
+    background: linear-gradient(135deg, #ffdae6, #e1d5ff);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 22px;
+}
+
+.total-box h3 {
+    font-size: 15px;
+}
+
+.total-box .score {
+    font-size: 43px;
+    font-weight: 900;
+    color: #745493;
+}
+
+.final-predikat {
+    margin-top: 12px;
+}
+
+.ucapan-box {
+    margin-top: 18px;
+    padding: 22px;
+    border-radius: 18px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff0f5, #eee5ff);
+}
+
+.ucapan-box .emoji {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.ucapan-box h3 {
+    color: #8965b3;
+    margin-bottom: 8px;
+}
+
+.ucapan-box p {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    margin: 25px 0 5px;
+    color: #a997aa;
+    font-size: 12px;
+}
+
+@media(max-width: 550px) {
+    .header h1 { font-size: 20px; }
+    .tp-grid { grid-template-columns: repeat(3, 1fr); }
+    .card { padding: 17px; }
+}
+
+@media print {
     body {
-      margin: 0; padding: 24px;
-      font-family: "Nunito", sans-serif;
-      color: #51445b;
-      background: linear-gradient(135deg, #fff0f5, #eef7ff, #f4efff);
+        background: white;
+        padding: 0;
     }
-    .container {
-      max-width: 1050px; margin: auto; padding: 28px;
-      background: rgba(255,255,255,.94); border-radius: 24px;
-      box-shadow: 0 10px 35px rgba(112, 91, 130, .12);
+
+    .header, #identity, #input-section,
+    .buttons, .footer, .no-print {
+        display: none !important;
     }
-    header { text-align: center; margin-bottom: 25px; }
-    header h1 { color: #8b6bb1; margin: 8px 0; }
-    header p { margin: 4px 0; }
-    .animals { font-size: 34px; letter-spacing: 8px; }
-    h2 { color: #8b6bb1; margin-top: 26px; }
-    .identity, .subject-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+
+    #result {
+        display: block !important;
+        box-shadow: none;
+        margin: 0;
     }
-    label { display: block; font-weight: 800; margin-bottom: 6px; }
-    input {
-      width: 100%; padding: 11px 12px; border: 2px solid #eadff4;
-      border-radius: 12px; font: inherit; color: #51445b; background: #fff;
+
+    .card {
+        box-shadow: none;
+        border: none;
     }
-    input:focus { outline: none; border-color: #b99bd8; }
-    .subject-card {
-      background: #fff8fc; border: 1px solid #f0e3f1;
-      border-radius: 16px; padding: 14px;
+
+    .total-box, .ucapan-box {
+        break-inside: avoid;
     }
-    .subject-card h3 { margin: 0 0 10px; font-size: 15px; color: #80639e; }
-    .tp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .tp-row input { min-width: 0; padding: 8px 5px; text-align: center; }
-    .hint { color: #897d91; font-size: 12px; margin-top: 7px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    button {
-      border: 0; border-radius: 13px; padding: 12px 20px;
-      font: inherit; font-weight: 800; cursor: pointer;
-    }
-    .primary { background: #a88acb; color: white; }
-    .secondary { background: #e8def2; color: #665078; }
-    .print { background: #d8ecdf; color: #426b50; }
-    button:hover { filter: brightness(.97); transform: translateY(-1px); }
-    #error {
-      display: none; margin-top: 15px; padding: 12px;
-      color: #9a3546; background: #fff0f1; border-radius: 12px;
-    }
-    #hasil { display: none; margin-top: 28px; }
-    .student-info {
-      padding: 14px; background: #f8f3ff; border-radius: 14px; margin-bottom: 15px;
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { padding: 10px 8px; border: 1px solid #eadff4; text-align: center; }
-    th { background: #eee5f7; color: #6e5688; }
-    td:first-child, th:first-child { text-align: left; }
-    .total-box {
-      margin-top: 18px; padding: 18px; border-radius: 16px;
-      text-align: center; background: #f1f8ff;
-    }
-    .average { font-size: 30px; font-weight: 800; color: #80639e; }
-    .grade { font-weight: 800; }
-    .ucapan-box {
-      margin-top: 15px; padding: 18px; border-radius: 16px;
-      text-align: center; background: #fff5e9; font-weight: 800;
-    }
-    @media (max-width: 600px) {
-      body { padding: 10px; }
-      .container { padding: 17px; }
-      th, td { padding: 7px 4px; font-size: 13px; }
-      .tp-row { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media print {
-      body { background: white; padding: 0; }
-      .container { box-shadow: none; max-width: none; padding: 0; }
-      .no-print, #formArea { display: none !important; }
-      #hasil { display: block !important; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <header>
-      <div class="animals">🐱 🐼 🐰 🐻</div>
-      <h1>Kalkulator Nilai Rapor</h1>
-      <p><strong>SMA NEGERI 1 BANGKALAN</strong></p>
-      <p>Kelas XI IPS</p>
-      <p>Masukkan nilai setiap TP dengan rentang 1–100.</p>
-    </header>
 
-    <section id="formArea">
-      <h2>Identitas Siswa</h2>
-      <div class="identity">
-        <div>
-          <label for="nama">Nama siswa</label>
-          <input id="nama" type="text" placeholder="Masukkan nama siswa">
+<div class="container">
+
+<header class="header">
+    <span class="decoration deco1">🐼</span>
+    <span class="decoration deco2">🐱</span>
+
+    <div class="animals">🐱 🐼 🐰 🐻</div>
+
+    <h1>SMA NEGERI 1 BANGKALAN</h1>
+    <h2>🌸 KALKULATOR NILAI RAPOR 🌸</h2>
+    <p>KELAS XI IPS | Cute Animal Edition</p>
+</header>
+
+<!-- IDENTITAS -->
+<section class="card" id="identity">
+    <h2 class="section-title">🐰 Identitas Siswa</h2>
+
+    <div class="input-group">
+        <label>Nama Siswa</label>
+        <input type="text" id="nama"
+        placeholder="Masukkan nama lengkap...">
+    </div>
+
+    <div class="input-group">
+        <label>Nomor Absen</label>
+        <input type="number" id="absen"
+        min="1" step="1" placeholder="Masukkan nomor absen...">
+    </div>
+
+    <div class="input-group">
+        <label>Kelas</label>
+        <input type="text" id="kelas"
+        placeholder="Contoh: XI IPS 1">
+    </div>
+</section>
+
+<!-- INPUT NILAI -->
+<section class="card" id="input-section">
+    <h2 class="section-title">🐱 Input Nilai Mata Pelajaran</h2>
+
+    <p style="font-size:13px; margin-bottom:18px;">
+        Masukkan nilai setiap TP dengan rentang 1 sampai 100.
+    </p>
+
+    <div id="mapel-container"></div>
+
+    <div class="buttons">
+        <button class="btn-calculate" onclick="hitungRapor()">
+            🐼 HITUNG RAPOR
+        </button>
+
+        <button class="btn-reset" onclick="resetForm()">
+            🧹 RESET
+        </button>
+    </div>
+</section>
+
+<!-- HASIL -->
+<section class="card" id="result">
+
+    <div class="result-header">
+        <div class="animal">🐻 🐼 🐱</div>
+        <h2>HASIL PERHITUNGAN RAPOR</h2>
+        <h3>SMA NEGERI 1 BANGKALAN</h3>
+        <p>KELAS XI IPS</p>
+    </div>
+
+    <div class="student-info" id="student-info"></div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mata Pelajaran</th>
+                    <th>Rata-rata</th>
+                    <th>Predikat</th>
+                </tr>
+            </thead>
+            <tbody id="hasil-tabel"></tbody>
+        </table>
+    </div>
+
+    <div class="total-box">
+        <h3>🌷 RATA-RATA NILAI RAPOR 🌷</h3>
+
+        <div class="score" id="rata-total">0.00</div>
+
+        <div class="final-predikat">
+            <span id="predikat-total" class="predikat predikat-a">
+                A
+            </span>
+            <p id="keterangan-total"></p>
         </div>
-        <div>
-          <label for="kelas">Kelas</label>
-          <input id="kelas" type="text" value="XI IPS">
-        </div>
-        <div>
-          <label for="semester">Semester</label>
-          <input id="semester" type="text" placeholder="Contoh: Ganjil">
-        </div>
-      </div>
 
-      <h2>Masukkan Nilai TP</h2>
-      <div id="subjectGrid" class="subject-grid"></div>
-      <p class="hint">Setiap kolom TP wajib diisi dengan bilangan bulat 1 sampai 100.</p>
+        <p style="margin-top:12px;">
+            Keep Learning and Keep Growing! 🐰
+        </p>
+    </div>
 
-      <div class="buttons no-print">
-        <button class="primary" type="button" onclick="hitungRapor()">Hitung Nilai</button>
-        <button class="secondary" type="button" onclick="resetForm()">Reset</button>
-      </div>
-      <div id="error" role="alert"></div>
-    </section>
+    <div class="ucapan-box">
+        <div class="emoji" id="ucapan-emoji">🐼</div>
+        <h3 id="ucapan-judul">Hasil Belajarmu!</h3>
+        <p id="ucapan-text">
+            Terus semangat belajar! 🐰
+        </p>
+    </div>
 
-    <section id="hasil">
-      <h2>Hasil Perhitungan Rapor</h2>
-      <div class="student-info" id="studentInfo"></div>
-      <table>
-        <thead>
-          <tr>
-            <th>Mata Pelajaran</th>
-            <th>Rata-rata</th>
-            <th>Predikat</th>
-          </tr>
-        </thead>
-        <tbody id="resultBody"></tbody>
-      </table>
-      <div class="total-box">
-        <div>Rata-rata keseluruhan</div>
-        <div class="average" id="overallAverage">0</div>
-        <div id="overallGrade" class="grade"></div>
-      </div>
-      <div class="ucapan-box" id="ucapan"></div>
-      <div class="buttons no-print">
-        <button class="print" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
-        <button class="secondary" type="button" onclick="kembaliEdit()">Kembali Mengedit</button>
-      </div>
-    </section>
-  </main>
+    <div class="buttons no-print">
+        <button class="btn-print" onclick="window.print()">
+            🖨️ CETAK / SIMPAN PDF
+        </button>
 
-  <script>
-    const mapel = {
-      "PAIBD": 10,
-      "Pendidikan Pancasila": 5,
-      "Bahasa Indonesia": 9,
-      "Matematika": 3,
-      "Bahasa Inggris": 11,
-      "PJOK": 6,
-      "Sejarah": 3,
-      "Seni dan Budaya": 8,
-      "Geografi": 4,
-      "Sosiologi": 2,
-      "Ekonomi": 8,
-      "Bahasa Inggris Tingkat Lanjut": 7,
-      "Informatika": 5,
-      "Bahasa Madura": 10
-    };
+        <button class="btn-reset" onclick="resetForm()">
+            🔄 HITUNG ULANG
+        </button>
+    </div>
+</section>
 
-    const subjectGrid = document.getElementById("subjectGrid");
+<footer class="footer">
+    <p>Made with 💗 for SMA Negeri 1 Bangkalan</p>
+    <p>🐱 🐼 🐰 Cute Animal Calculator 🐻</p>
+</footer>
 
-    function buatInputTP() {
-      Object.entries(mapel).forEach(([namaMapel, jumlahTP], index) => {
-        const card = document.createElement("div");
-        card.className = "subject-card";
-        const title = document.createElement("h3");
-        title.textContent = `${index + 1}. ${namaMapel}`;
-        const row = document.createElement("div");
-        row.className = "tp-row";
+</div>
 
-        for (let i = 1; i <= jumlahTP; i++) {
-          const input = document.createElement("input");
-          input.type = "number";
-          input.min = "1";
-          input.max = "100";
-          input.step = "1";
-          input.required = true;
-          input.inputMode = "numeric";
-          input.placeholder = `TP ${i}`;
-          input.setAttribute("aria-label", `${namaMapel} TP ${i}`);
-          input.dataset.mapel = namaMapel;
-          input.addEventListener("input", () => {
-            if (input.value === "") return;
-            let value = Number(input.value);
-            if (value > 100) value = 100;
-            if (value < 1) {
-              input.value = "";
-              return;
+<script>
+
+// DATA MATA PELAJARAN
+const mapel = {
+    "PAIBD": 10,
+    "Pendidikan Pancasila": 5,
+    "Bahasa Indonesia": 9,
+    "Matematika": 3,
+    "Bahasa Inggris": 11,
+    "PJOK": 6,
+    "Sejarah": 3,
+    "Seni dan Budaya": 8,
+    "Geografi": 4,
+    "Sosiologi": 2,
+    "Ekonomi": 8,
+    "Bahasa Inggris Tingkat Lanjut": 7,
+    "Informatika": 5,
+    "Bahasa Madura": 10
+};
+
+const container = document.getElementById("mapel-container");
+
+// MEMBUAT INPUT OTOMATIS
+let nomor = 0;
+
+for (const [nama, jumlah] of Object.entries(mapel)) {
+
+    nomor++;
+
+    const card = document.createElement("div");
+    card.className = "mapel-card";
+
+    const header = document.createElement("div");
+    header.className = "mapel-header";
+
+    const title = document.createElement("h3");
+    title.textContent = "📚 " + nama;
+
+    const badge = document.createElement("span");
+    badge.className = "tp-count";
+    badge.textContent = jumlah + " TP";
+
+    header.appendChild(title);
+    header.appendChild(badge);
+
+    const grid = document.createElement("div");
+    grid.className = "tp-grid";
+
+    for (let i = 1; i <= jumlah; i++) {
+
+        const item = document.createElement("div");
+        item.className = "tp-item";
+
+        const label = document.createElement("label");
+        label.textContent = "TP " + i;
+
+        const input = document.createElement("input");
+
+        input.type = "number";
+        input.min = "1";
+        input.max = "100";
+        input.step = "1";
+        input.placeholder = "1-100";
+        input.required = true;
+        input.id = "nilai-" + nomor + "-" + i;
+
+        // BATAS INPUT 1-100
+        input.addEventListener("input", function() {
+
+            if (this.value.length > 3) {
+                this.value = this.value.slice(0, 3);
             }
-            if (!Number.isInteger(value)) value = Math.floor(value);
-            input.value = String(value);
-          });
-          row.appendChild(input);
-        }
 
-        card.appendChild(title);
-        card.appendChild(row);
-        subjectGrid.appendChild(card);
-      });
+            if (Number(this.value) > 100) {
+                this.value = "100";
+            }
+
+            if (this.value !== "" && Number(this.value) < 1) {
+                this.value = "";
+            }
+        });
+
+        item.appendChild(label);
+        item.appendChild(input);
+        grid.appendChild(item);
     }
 
-    function tentukanPredikat(nilai) {
-      if (nilai >= 90) {
+    const average = document.createElement("div");
+    average.className = "average";
+    average.id = "avg-" + nomor;
+    average.textContent = "Rata-rata: Belum dihitung";
+
+    card.appendChild(header);
+    card.appendChild(grid);
+    card.appendChild(average);
+
+    container.appendChild(card);
+}
+
+// MENENTUKAN PREDIKAT
+function tentukanPredikat(nilai) {
+
+    if (nilai >= 90) {
         return {
-          huruf: "A",
-          keterangan: "Sangat Baik",
-          emoji: "🌟🐼",
-          pesan: "Luar biasa! Kamu hebat sekali! Pertahankan prestasimu! 🎉"
+            predikat: "A",
+            keterangan: "Sangat Baik",
+            emoji: "🌟🐼",
+            ucapan: "Luar biasa! Kamu hebat sekali! Pertahankan prestasimu! 🎉",
+            class: "predikat-a"
         };
-      }
-      if (nilai >= 80) {
+    }
+
+    else if (nilai >= 80) {
         return {
-          huruf: "B",
-          keterangan: "Baik",
-          emoji: "🥳🐱",
-          pesan: "Bagus banget! Terus tingkatkan prestasimu! 💗"
+            predikat: "B",
+            keterangan: "Baik",
+            emoji: "🥳🐱",
+            ucapan: "Bagus banget! Terus tingkatkan prestasimu! 💗",
+            class: "predikat-b"
         };
-      }
-      if (nilai >= 70) {
+    }
+
+    else if (nilai >= 70) {
         return {
-          huruf: "C",
-          keterangan: "Cukup",
-          emoji: "🐰🌷",
-          pesan: "Tetap semangat! Kamu pasti bisa lebih baik lagi! 💪"
+            predikat: "C",
+            keterangan: "Cukup",
+            emoji: "🐰🌷",
+            ucapan: "Tetap semangat! Kamu pasti bisa lebih baik lagi! 💪",
+            class: "predikat-c"
         };
-      }
-      return {
-        huruf: "D",
-        keterangan: "Perlu Bimbingan",
-        emoji: "🐻💗",
-        pesan: "Jangan menyerah! Terus belajar dan berusaha, ya! 📚"
-      };
     }
 
-    function tampilkanError(pesan) {
-      const error = document.getElementById("error");
-      error.textContent = pesan;
-      error.style.display = "block";
+    else {
+        return {
+            predikat: "D",
+            keterangan: "Perlu Bimbingan",
+            emoji: "🐻💗",
+            ucapan: "Jangan menyerah! Terus belajar dan berusaha, ya! 📚",
+            class: "predikat-d"
+        };
     }
+}
 
-    function sembunyikanError() {
-      const error = document.getElementById("error");
-      error.textContent = "";
-      error.style.display = "none";
-    }
+// MENGHITUNG NILAI RAPOR
+function hitungRapor() {
 
-    function hitungRapor() {
-      sembunyikanError();
+    const nama = document.getElementById("nama").value.trim();
+    const absen = document.getElementById("absen").value.trim();
+    const kelas = document.getElementById("kelas").value.trim();
 
-      const nama = document.getElementById("nama").value.trim();
-      const kelas = document.getElementById("kelas").value.trim();
-      const semester = document.getElementById("semester").value.trim();
-
-      if (!nama || !kelas || !semester) {
-        tampilkanError("Lengkapi nama siswa, kelas, dan semester terlebih dahulu.");
+    if (!nama || !absen || !kelas) {
+        alert("Lengkapi identitas siswa terlebih dahulu!");
         return;
-      }
+    }
 
-      const semuaInput = [...document.querySelectorAll(".tp-row input")];
-      for (const input of semuaInput) {
-        const nilai = input.value.trim();
-        const angka = Number(nilai);
-        if (nilai === "" || !Number.isInteger(angka) || angka < 1 || angka > 100) {
-          tampilkanError(`Periksa nilai ${input.dataset.mapel}. Semua TP wajib diisi dengan bilangan bulat 1–100.`);
-          input.focus();
-          return;
+    if (!Number.isInteger(Number(absen)) || Number(absen) <= 0) {
+        alert("Nomor absen harus berupa bilangan bulat lebih dari 0!");
+        return;
+    }
+
+    let hasil = {};
+    let total = 0;
+    let nomor = 0;
+
+    for (const [namaMapel, jumlah] of Object.entries(mapel)) {
+
+        nomor++;
+        let nilaiTotal = 0;
+
+        for (let i = 1; i <= jumlah; i++) {
+
+            const input = document.getElementById(
+                "nilai-" + nomor + "-" + i
+            );
+
+            const nilai = input.value.trim();
+
+            if (nilai === "") {
+                alert("Nilai TP " + i + " pada " + namaMapel +
+                      " belum diisi!");
+                input.focus();
+                return;
+            }
+
+            const angka = Number(nilai);
+
+            if (
+                !Number.isInteger(angka) ||
+                angka < 1 ||
+                angka > 100
+            ) {
+                alert("Nilai TP harus berupa bilangan bulat antara 1-100!");
+                input.focus();
+                return;
+            }
+
+            nilaiTotal += angka;
         }
-      }
 
-      const resultBody = document.getElementById("resultBody");
-      resultBody.innerHTML = "";
-      let totalRataRata = 0;
-      let jumlahMapel = 0;
+        const rata = nilaiTotal / jumlah;
 
-      Object.keys(mapel).forEach(namaMapel => {
-        const inputs = semuaInput.filter(input => input.dataset.mapel === namaMapel);
-        const total = inputs.reduce((sum, input) => sum + Number(input.value), 0);
-        const rataRata = total / inputs.length;
-        const predikat = tentukanPredikat(rataRata);
-        totalRataRata += rataRata;
-        jumlahMapel++;
+        hasil[namaMapel] = rata;
+        total += rata;
 
-        const tr = document.createElement("tr");
-        const tdMapel = document.createElement("td");
-        const tdNilai = document.createElement("td");
-        const tdPredikat = document.createElement("td");
-        tdMapel.textContent = namaMapel;
-        tdNilai.textContent = rataRata.toFixed(2);
-        tdPredikat.textContent = `${predikat.huruf} — ${predikat.keterangan} ${predikat.emoji}`;
-        tdPredikat.className = "grade";
-        tr.append(tdMapel, tdNilai, tdPredikat);
-        resultBody.appendChild(tr);
-      });
-
-      const rataKeseluruhan = totalRataRata / jumlahMapel;
-      const predikatAkhir = tentukanPredikat(rataKeseluruhan);
-
-      document.getElementById("studentInfo").textContent =
-        `Nama: ${nama} | Kelas: ${kelas} | Semester: ${semester}`;
-      document.getElementById("overallAverage").textContent = rataKeseluruhan.toFixed(2);
-      document.getElementById("overallGrade").textContent =
-        `Predikat ${predikatAkhir.huruf} — ${predikatAkhir.keterangan} ${predikatAkhir.emoji}`;
-      document.getElementById("ucapan").textContent =
-        `${predikatAkhir.pesan} ${predikatAkhir.emoji}`;
-
-      document.getElementById("hasil").style.display = "block";
-      document.getElementById("hasil").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("avg-" + nomor).textContent =
+            "Rata-rata: " + rata.toFixed(2);
     }
 
-    function kembaliEdit() {
-      document.getElementById("hasil").style.display = "none";
-      document.getElementById("formArea").scrollIntoView({ behavior: "smooth" });
+    // RATA-RATA KESELURUHAN
+    const rataRapor = total / Object.keys(mapel).length;
+
+    // IDENTITAS SISWA
+    document.getElementById("student-info").innerHTML = `
+        <b>Nama:</b> ${escapeHTML(nama)}<br>
+        <b>No. Absen:</b> ${escapeHTML(absen)}<br>
+        <b>Kelas:</b> ${escapeHTML(kelas)}
+    `;
+
+    // TABEL HASIL DENGAN PREDIKAT
+    const tabel = document.getElementById("hasil-tabel");
+    tabel.innerHTML = "";
+
+    for (const [namaMapel, nilai] of Object.entries(hasil)) {
+
+        const data = tentukanPredikat(nilai);
+
+        const row = document.createElement("tr");
+
+        const cellNama = document.createElement("td");
+        cellNama.textContent = namaMapel;
+
+        const cellNilai = document.createElement("td");
+        cellNilai.textContent = nilai.toFixed(2);
+
+        const cellPredikat = document.createElement("td");
+
+        const badge = document.createElement("span");
+        badge.className = "predikat " + data.class;
+        badge.textContent = data.predikat;
+
+        cellPredikat.appendChild(badge);
+
+        row.appendChild(cellNama);
+        row.appendChild(cellNilai);
+        row.appendChild(cellPredikat);
+
+        tabel.appendChild(row);
     }
 
-    function resetForm() {
-      document.getElementById("nama").value = "";
-      document.getElementById("kelas").value = "XI IPS";
-      document.getElementById("semester").value = "";
-      document.querySelectorAll(".tp-row input").forEach(input => input.value = "");
-      document.getElementById("hasil").style.display = "none";
-      sembunyikanError();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    // PREDIKAT AKHIR
+    const predikatAkhir = tentukanPredikat(rataRapor);
+
+    document.getElementById("rata-total").textContent =
+        rataRapor.toFixed(2);
+
+    const badgeTotal = document.getElementById("predikat-total");
+    badgeTotal.textContent = predikatAkhir.predikat;
+    badgeTotal.className = "predikat " + predikatAkhir.class;
+
+    document.getElementById("keterangan-total").textContent =
+        predikatAkhir.keterangan;
+
+    // UCAPAN DAN EMOJI
+    document.getElementById("ucapan-emoji").textContent =
+        predikatAkhir.emoji;
+
+    document.getElementById("ucapan-judul").textContent =
+        "Predikat: " + predikatAkhir.predikat +
+        " (" + predikatAkhir.keterangan + ")";
+
+    document.getElementById("ucapan-text").textContent =
+        predikatAkhir.ucapan;
+
+    // TAMPILKAN HASIL
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// MENCEGAH INPUT NAMA MENJADI HTML
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+// RESET FORM
+function resetForm() {
+
+    if (!confirm("Apakah kamu yakin ingin menghapus semua nilai?")) {
+        return;
     }
 
-    buatInputTP();
-  </script>
+    document.getElementById("nama").value = "";
+    document.getElementById("absen").value = "";
+    document.getElementById("kelas").value = "";
+
+    document.querySelectorAll(".tp-item input").forEach(input => {
+        input.value = "";
+    });
+
+    document.querySelectorAll(".average").forEach(avg => {
+        avg.textContent = "Rata-rata: Belum dihitung";
+    });
+
+    document.getElementById("result").style.display = "none";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
 </body>
 </html>
