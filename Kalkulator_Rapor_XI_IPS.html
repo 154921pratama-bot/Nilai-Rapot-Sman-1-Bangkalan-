@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Rapor XI IPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px;
+      font-family: "Nunito", sans-serif;
+      color: #51445b;
+      background: linear-gradient(135deg, #fff0f5, #eef7ff, #f4efff);
+    }
+    .container {
+      max-width: 1050px; margin: auto; padding: 28px;
+      background: rgba(255,255,255,.94); border-radius: 24px;
+      box-shadow: 0 10px 35px rgba(112, 91, 130, .12);
+    }
+    header { text-align: center; margin-bottom: 25px; }
+    header h1 { color: #8b6bb1; margin: 8px 0; }
+    header p { margin: 4px 0; }
+    .animals { font-size: 34px; letter-spacing: 8px; }
+    h2 { color: #8b6bb1; margin-top: 26px; }
+    .identity, .subject-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label { display: block; font-weight: 800; margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 11px 12px; border: 2px solid #eadff4;
+      border-radius: 12px; font: inherit; color: #51445b; background: #fff;
+    }
+    input:focus { outline: none; border-color: #b99bd8; }
+    .subject-card {
+      background: #fff8fc; border: 1px solid #f0e3f1;
+      border-radius: 16px; padding: 14px;
+    }
+    .subject-card h3 { margin: 0 0 10px; font-size: 15px; color: #80639e; }
+    .tp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .tp-row input { min-width: 0; padding: 8px 5px; text-align: center; }
+    .hint { color: #897d91; font-size: 12px; margin-top: 7px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    button {
+      border: 0; border-radius: 13px; padding: 12px 20px;
+      font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .primary { background: #a88acb; color: white; }
+    .secondary { background: #e8def2; color: #665078; }
+    .print { background: #d8ecdf; color: #426b50; }
+    button:hover { filter: brightness(.97); transform: translateY(-1px); }
+    #error {
+      display: none; margin-top: 15px; padding: 12px;
+      color: #9a3546; background: #fff0f1; border-radius: 12px;
+    }
+    #hasil { display: none; margin-top: 28px; }
+    .student-info {
+      padding: 14px; background: #f8f3ff; border-radius: 14px; margin-bottom: 15px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 10px 8px; border: 1px solid #eadff4; text-align: center; }
+    th { background: #eee5f7; color: #6e5688; }
+    td:first-child, th:first-child { text-align: left; }
+    .total-box {
+      margin-top: 18px; padding: 18px; border-radius: 16px;
+      text-align: center; background: #f1f8ff;
+    }
+    .average { font-size: 30px; font-weight: 800; color: #80639e; }
+    .grade { font-weight: 800; }
+    .ucapan-box {
+      margin-top: 15px; padding: 18px; border-radius: 16px;
+      text-align: center; background: #fff5e9; font-weight: 800;
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .container { padding: 17px; }
+      th, td { padding: 7px 4px; font-size: 13px; }
+      .tp-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; max-width: none; padding: 0; }
+      .no-print, #formArea { display: none !important; }
+      #hasil { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="animals">🐱 🐼 🐰 🐻</div>
+      <h1>Kalkulator Nilai Rapor</h1>
+      <p><strong>SMA NEGERI 1 BANGKALAN</strong></p>
+      <p>Kelas XI IPS</p>
+      <p>Masukkan nilai setiap TP dengan rentang 1–100.</p>
+    </header>
+
+    <section id="formArea">
+      <h2>Identitas Siswa</h2>
+      <div class="identity">
+        <div>
+          <label for="nama">Nama siswa</label>
+          <input id="nama" type="text" placeholder="Masukkan nama siswa">
+        </div>
+        <div>
+          <label for="kelas">Kelas</label>
+          <input id="kelas" type="text" value="XI IPS">
+        </div>
+        <div>
+          <label for="semester">Semester</label>
+          <input id="semester" type="text" placeholder="Contoh: Ganjil">
+        </div>
+      </div>
+
+      <h2>Masukkan Nilai TP</h2>
+      <div id="subjectGrid" class="subject-grid"></div>
+      <p class="hint">Setiap kolom TP wajib diisi dengan bilangan bulat 1 sampai 100.</p>
+
+      <div class="buttons no-print">
+        <button class="primary" type="button" onclick="hitungRapor()">Hitung Nilai</button>
+        <button class="secondary" type="button" onclick="resetForm()">Reset</button>
+      </div>
+      <div id="error" role="alert"></div>
+    </section>
+
+    <section id="hasil">
+      <h2>Hasil Perhitungan Rapor</h2>
+      <div class="student-info" id="studentInfo"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Mata Pelajaran</th>
+            <th>Rata-rata</th>
+            <th>Predikat</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+      <div class="total-box">
+        <div>Rata-rata keseluruhan</div>
+        <div class="average" id="overallAverage">0</div>
+        <div id="overallGrade" class="grade"></div>
+      </div>
+      <div class="ucapan-box" id="ucapan"></div>
+      <div class="buttons no-print">
+        <button class="print" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+        <button class="secondary" type="button" onclick="kembaliEdit()">Kembali Mengedit</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const mapel = {
+      "PAIBD": 10,
+      "Pendidikan Pancasila": 5,
+      "Bahasa Indonesia": 9,
+      "Matematika": 3,
+      "Bahasa Inggris": 11,
+      "PJOK": 6,
+      "Sejarah": 3,
+      "Seni dan Budaya": 8,
+      "Geografi": 4,
+      "Sosiologi": 2,
+      "Ekonomi": 8,
+      "Bahasa Inggris Tingkat Lanjut": 7,
+      "Informatika": 5,
+      "Bahasa Madura": 10
+    };
+
+    const subjectGrid = document.getElementById("subjectGrid");
+
+    function buatInputTP() {
+      Object.entries(mapel).forEach(([namaMapel, jumlahTP], index) => {
+        const card = document.createElement("div");
+        card.className = "subject-card";
+        const title = document.createElement("h3");
+        title.textContent = `${index + 1}. ${namaMapel}`;
+        const row = document.createElement("div");
+        row.className = "tp-row";
+
+        for (let i = 1; i <= jumlahTP; i++) {
+          const input = document.createElement("input");
+          input.type = "number";
+          input.min = "1";
+          input.max = "100";
+          input.step = "1";
+          input.required = true;
+          input.inputMode = "numeric";
+          input.placeholder = `TP ${i}`;
+          input.setAttribute("aria-label", `${namaMapel} TP ${i}`);
+          input.dataset.mapel = namaMapel;
+          input.addEventListener("input", () => {
+            if (input.value === "") return;
+            let value = Number(input.value);
+            if (value > 100) value = 100;
+            if (value < 1) {
+              input.value = "";
+              return;
+            }
+            if (!Number.isInteger(value)) value = Math.floor(value);
+            input.value = String(value);
+          });
+          row.appendChild(input);
+        }
+
+        card.appendChild(title);
+        card.appendChild(row);
+        subjectGrid.appendChild(card);
+      });
+    }
+
+    function tentukanPredikat(nilai) {
+      if (nilai >= 90) {
+        return {
+          huruf: "A",
+          keterangan: "Sangat Baik",
+          emoji: "🌟🐼",
+          pesan: "Luar biasa! Kamu hebat sekali! Pertahankan prestasimu! 🎉"
+        };
+      }
+      if (nilai >= 80) {
+        return {
+          huruf: "B",
+          keterangan: "Baik",
+          emoji: "🥳🐱",
+          pesan: "Bagus banget! Terus tingkatkan prestasimu! 💗"
+        };
+      }
+      if (nilai >= 70) {
+        return {
+          huruf: "C",
+          keterangan: "Cukup",
+          emoji: "🐰🌷",
+          pesan: "Tetap semangat! Kamu pasti bisa lebih baik lagi! 💪"
+        };
+      }
+      return {
+        huruf: "D",
+        keterangan: "Perlu Bimbingan",
+        emoji: "🐻💗",
+        pesan: "Jangan menyerah! Terus belajar dan berusaha, ya! 📚"
+      };
+    }
+
+    function tampilkanError(pesan) {
+      const error = document.getElementById("error");
+      error.textContent = pesan;
+      error.style.display = "block";
+    }
+
+    function sembunyikanError() {
+      const error = document.getElementById("error");
+      error.textContent = "";
+      error.style.display = "none";
+    }
+
+    function hitungRapor() {
+      sembunyikanError();
+
+      const nama = document.getElementById("nama").value.trim();
+      const kelas = document.getElementById("kelas").value.trim();
+      const semester = document.getElementById("semester").value.trim();
+
+      if (!nama || !kelas || !semester) {
+        tampilkanError("Lengkapi nama siswa, kelas, dan semester terlebih dahulu.");
+        return;
+      }
+
+      const semuaInput = [...document.querySelectorAll(".tp-row input")];
+      for (const input of semuaInput) {
+        const nilai = input.value.trim();
+        const angka = Number(nilai);
+        if (nilai === "" || !Number.isInteger(angka) || angka < 1 || angka > 100) {
+          tampilkanError(`Periksa nilai ${input.dataset.mapel}. Semua TP wajib diisi dengan bilangan bulat 1–100.`);
+          input.focus();
+          return;
+        }
+      }
+
+      const resultBody = document.getElementById("resultBody");
+      resultBody.innerHTML = "";
+      let totalRataRata = 0;
+      let jumlahMapel = 0;
+
+      Object.keys(mapel).forEach(namaMapel => {
+        const inputs = semuaInput.filter(input => input.dataset.mapel === namaMapel);
+        const total = inputs.reduce((sum, input) => sum + Number(input.value), 0);
+        const rataRata = total / inputs.length;
+        const predikat = tentukanPredikat(rataRata);
+        totalRataRata += rataRata;
+        jumlahMapel++;
+
+        const tr = document.createElement("tr");
+        const tdMapel = document.createElement("td");
+        const tdNilai = document.createElement("td");
+        const tdPredikat = document.createElement("td");
+        tdMapel.textContent = namaMapel;
+        tdNilai.textContent = rataRata.toFixed(2);
+        tdPredikat.textContent = `${predikat.huruf} — ${predikat.keterangan} ${predikat.emoji}`;
+        tdPredikat.className = "grade";
+        tr.append(tdMapel, tdNilai, tdPredikat);
+        resultBody.appendChild(tr);
+      });
+
+      const rataKeseluruhan = totalRataRata / jumlahMapel;
+      const predikatAkhir = tentukanPredikat(rataKeseluruhan);
+
+      document.getElementById("studentInfo").textContent =
+        `Nama: ${nama} | Kelas: ${kelas} | Semester: ${semester}`;
+      document.getElementById("overallAverage").textContent = rataKeseluruhan.toFixed(2);
+      document.getElementById("overallGrade").textContent =
+        `Predikat ${predikatAkhir.huruf} — ${predikatAkhir.keterangan} ${predikatAkhir.emoji}`;
+      document.getElementById("ucapan").textContent =
+        `${predikatAkhir.pesan} ${predikatAkhir.emoji}`;
+
+      document.getElementById("hasil").style.display = "block";
+      document.getElementById("hasil").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function kembaliEdit() {
+      document.getElementById("hasil").style.display = "none";
+      document.getElementById("formArea").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetForm() {
+      document.getElementById("nama").value = "";
+      document.getElementById("kelas").value = "XI IPS";
+      document.getElementById("semester").value = "";
+      document.querySelectorAll(".tp-row input").forEach(input => input.value = "");
+      document.getElementById("hasil").style.display = "none";
+      sembunyikanError();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    buatInputTP();
+  </script>
+</body>
+</html>
