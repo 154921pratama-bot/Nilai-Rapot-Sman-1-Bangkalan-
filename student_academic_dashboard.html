@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c56">
+<title>Student Academic Dashboard | SMA Negeri 1 Bangkalan</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+ --navy:#123c56;--blue:#2878a8;--teal:#159b91;--green:#36a879;
+ --ink:#203447;--muted:#718397;--line:#e4edf2;--bg:#f3f7fa;
+ --white:#fff;--softblue:#eaf4fa;--softgreen:#eaf7f1;
+ --shadow:0 12px 32px rgba(27,65,88,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);padding:26px 18px;overflow-x:hidden}
+.container{max-width:1180px;margin:auto}
+.hero{background:linear-gradient(120deg,#123c56 0%,#176b83 54%,#1c9b87 100%);color:white;padding:34px 36px;border-radius:24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.hero:before{width:300px;height:300px;right:-70px;top:-170px}
+.hero:after{width:220px;height:220px;right:70px;bottom:-170px}
+.hero-content{position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;opacity:.78}
+.hero h1{font-size:clamp(25px,4vw,36px);margin:12px 0 8px;letter-spacing:-1px}
+.hero p{font-size:13px;line-height:1.7;max-width:650px;color:#e2f2f4}
+.hero-tag{display:inline-block;margin-top:18px;padding:8px 13px;border:1px solid #ffffff55;border-radius:30px;font-size:11px;font-weight:700}
+.card{background:var(--white);border:1px solid #eaf0f4;border-radius:18px;padding:23px;margin-top:20px;box-shadow:var(--shadow)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.section-head h2{font-size:17px;color:var(--navy);letter-spacing:-.3px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.step-label{font-size:10px;font-weight:800;color:var(--blue);background:var(--softblue);padding:7px 10px;border-radius:20px;white-space:nowrap}
+.identity-grid{display:grid;grid-template-columns:2fr 1fr 1.2fr 1fr;gap:14px}
+.field label{display:block;font-size:11px;font-weight:700;color:#52677a;margin-bottom:7px}
+input{width:100%;border:1px solid #dce7ee;background:#fbfdfe;padding:12px 13px;border-radius:10px;font:inherit;font-size:13px;color:var(--ink);outline:none;transition:.2s}
+input:focus{border-color:#48a2ad;box-shadow:0 0 0 3px #48a2ad18}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.mapel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.subject{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fcfeff}
+.subject-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.subject h3{font-size:12px;line-height:1.4;color:#29475d}
+.tp-badge{font-size:10px;color:#247b83;background:#e8f6f3;border-radius:20px;padding:5px 8px;font-weight:800;white-space:nowrap}
+.tp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tp label{display:block;font-size:9px;color:#8293a1;margin-bottom:5px}
+.tp input{text-align:center;padding:9px 4px;font-size:12px;font-weight:700;border-radius:8px}
+.subject-average{margin-top:11px;padding:9px 11px;border-radius:8px;background:#eef5f8;color:#42677a;font-size:11px;text-align:right;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}
+button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(.98)}
+.btn-primary{background:linear-gradient(110deg,#176b83,#1b9b87);color:white;box-shadow:0 6px 14px #167f8530}
+.btn-light{background:#edf3f6;color:#526b7b}
+.btn-outline{background:white;border:1px solid #d9e5eb;color:#416173}
+#dashboard{display:none}
+.dashboard-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.dashboard-intro h2{font-size:21px;color:var(--navy)}
+.dashboard-intro p{font-size:11px;color:var(--muted);margin-top:6px}
+.target-control{display:flex;align-items:center;gap:9px;background:#f3f8fa;padding:8px 10px;border-radius:11px}
+.target-control label{font-size:11px;font-weight:700;color:#547083}
+.target-control input{width:76px;padding:8px;text-align:center;background:white}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+.kpi{padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#fff,#f7fbfc)}
+.kpi-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.kpi-value{font-size:27px;font-weight:800;color:var(--navy);margin:9px 0 5px;letter-spacing:-1px}
+.kpi-note{font-size:10px;color:#7c8e9b;line-height:1.5}
+.kpi.accent{background:linear-gradient(135deg,#eaf5fa,#eaf8f2);border-color:#d9eee9}
+.dashboard-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}
+.panel h3{font-size:13px;color:var(--navy);margin-bottom:5px}
+.panel .sub{font-size:10px;color:var(--muted);line-height:1.5;margin-bottom:15px}
+.chart-box{height:270px;position:relative}
+.chart-box.short{height:230px}
+.insight-list{display:grid;gap:10px}
+.insight{padding:12px 13px;border-radius:10px;background:#f5f9fb;border-left:3px solid #299b8d}
+.insight strong{display:block;font-size:11px;color:#31566b;margin-bottom:4px}
+.insight span{font-size:10px;color:#6d8290;line-height:1.6}
+.target-track{height:9px;background:#e8eff3;border-radius:20px;overflow:hidden;margin:12px 0 8px}
+.target-fill{height:100%;width:0;background:linear-gradient(90deg,#2878a8,#36a879);border-radius:20px;transition:width .4s}
+.target-meta{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#718397}
+.target-status{margin-top:12px;padding:11px;border-radius:10px;font-size:11px;line-height:1.6;background:#eef7f3;color:#33775d}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:530px;font-size:11px}
+th{text-align:left;background:#f0f6f8;color:#557083;padding:11px 12px;font-size:10px}
+td{padding:11px 12px;border-bottom:1px solid #edf2f5;color:#40586a}
+td.num,th.num{text-align:center}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;background:#edf5f7;color:#3e7780;font-weight:800}
+.grade{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800}
+.grade-a{background:#e6f6ed;color:#238052}.grade-b{background:#eaf3fc;color:#326fa7}.grade-c{background:#fff5df;color:#9a7626}.grade-d{background:#ffebeb;color:#b34c4c}
+.empty-state{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+.result-footer{margin-top:16px;padding:15px;border-radius:12px;background:linear-gradient(110deg,#edf6fa,#edf8f3);font-size:11px;color:#456477;line-height:1.7}
+.footer{text-align:center;color:#8b9ba7;font-size:10px;padding:24px 8px 8px;line-height:1.8}
+@media(max-width:800px){.identity-grid{grid-template-columns:repeat(2,1fr)}.kpi-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:550px){body{padding:13px 10px}.hero{padding:27px 22px;border-radius:18px}.card{padding:16px}.mapel-grid{grid-template-columns:1fr}.tp-grid{grid-template-columns:repeat(4,1fr)}.section-head{align-items:flex-start}.kpi-value{font-size:24px}.dashboard-intro h2{font-size:18px}}
+@media print{
+ body{background:white;padding:0}.container{max-width:none}.hero,#identity,#input-section,.no-print,.footer{display:none!important}
+ #dashboard{display:block!important}.card,.panel,.kpi{box-shadow:none;break-inside:avoid}
+ .dashboard-grid{grid-template-columns:1fr 1fr}.chart-box{height:220px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">SMA Negeri 1 Bangkalan · Kelas XI IPS</div>
+  <h1>Student Academic Dashboard</h1>
+  <p>Platform pemantauan dan analisis capaian akademik berdasarkan nilai Tujuan Pembelajaran (TP). Evaluasi hasil belajar, kenali potensi, dan susun target peningkatan secara terarah.</p>
+  <span class="hero-tag">ACADEMIC PERFORMANCE &nbsp;|&nbsp; STUDENT EDITION</span>
+ </div>
+</header>
+
+<section class="card" id="identity">
+ <div class="section-head"><div><h2>Identitas Siswa</h2><p>Lengkapi data siswa sebelum memasukkan nilai.</p></div><span class="step-label">01 · PROFIL</span></div>
+ <div class="identity-grid">
+  <div class="field"><label for="nama">Nama lengkap</label><input id="nama" type="text" placeholder="Masukkan nama siswa" autocomplete="name"></div>
+  <div class="field"><label for="absen">Nomor absen</label><input id="absen" type="number" min="1" step="1" placeholder="Nomor absen"></div>
+  <div class="field"><label for="kelas">Kelas</label><input id="kelas" type="text" placeholder="Contoh: XI IPS 1"></div>
+  <div class="field"><label for="target">Target rata-rata</label><input id="target" type="number" min="1" max="100" value="85"></div>
+ </div>
+</section>
+
+<section class="card" id="input-section">
+ <div class="section-head"><div><h2>Input Nilai Tujuan Pembelajaran</h2><p>Masukkan nilai setiap TP dengan rentang 1–100. Seluruh kolom wajib diisi.</p></div><span class="step-label">02 · INPUT NILAI</span></div>
+ <div class="mapel-grid" id="mapel-container"></div>
+ <div class="actions">
+  <button class="btn-primary" onclick="hitungRapor()">Hitung & Analisis Nilai</button>
+  <button class="btn-light" onclick="resetForm()">Reset seluruh data</button>
+ </div>
+</section>
+
+<section class="card" id="dashboard">
+ <div class="dashboard-intro">
+  <div><h2>Academic Performance Overview</h2><p id="student-caption">Ringkasan hasil belajar siswa.</p></div>
+  <div class="target-control"><label for="dashboard-target">Target nilai</label><input id="dashboard-target" type="number" min="1" max="100" value="85"><span style="font-size:10px;color:#718397">/ 100</span></div>
+ </div>
+ <div class="kpi-grid">
+  <div class="kpi accent"><div class="kpi-label">Rata-rata keseluruhan</div><div class="kpi-value" id="kpi-average">0.00</div><div class="kpi-note" id="kpi-average-note">Nilai rata-rata seluruh mata pelajaran</div></div>
+  <div class="kpi"><div class="kpi-label">Mata pelajaran tertinggi</div><div class="kpi-value" id="kpi-highest" style="font-size:17px;line-height:1.4">-</div><div class="kpi-note" id="kpi-highest-note">-</div></div>
+  <div class="kpi"><div class="kpi-label">Mata pelajaran terendah</div><div class="kpi-value" id="kpi-lowest" style="font-size:17px;line-height:1.4">-</div><div class="kpi-note" id="kpi-lowest-note">-</div></div>
+  <div class="kpi"><div class="kpi-label">Target tercapai</div><div class="kpi-value" id="kpi-target">0/14</div><div class="kpi-note">Jumlah mapel yang mencapai target</div></div>
+ </div>
+
+ <div class="dashboard-grid">
+  <div class="panel"><h3>Perbandingan Nilai per Mata Pelajaran</h3><p class="sub">Grafik rata-rata nilai setiap mata pelajaran.</p><div class="chart-box"><canvas id="subjectChart"></canvas></div></div>
+  <div class="panel"><h3>Distribusi Predikat</h3><p class="sub">Sebaran capaian berdasarkan kategori nilai.</p><div class="chart-box short"><canvas id="gradeChart"></canvas></div></div>
+  <div class="panel"><h3>Analisis Target Akademik</h3><p class="sub">Perbandingan rata-rata saat ini dengan target yang ditentukan.</p><div style="display:flex;align-items:baseline;gap:8px"><strong id="target-current" style="font-size:27px;color:#123c56">0.00</strong><span style="font-size:11px;color:#718397">dari target <b id="target-number">85</b></span></div><div class="target-track"><div class="target-fill" id="target-fill"></div></div><div class="target-meta"><span id="target-left">0% tercapai</span><span id="target-gap">Selisih: 0.00</span></div><div class="target-status" id="target-status">Analisis target akan ditampilkan di sini.</div></div>
+  <div class="panel"><h3>Insight dan Rekomendasi</h3><p class="sub">Ringkasan otomatis untuk membantu menentukan prioritas belajar.</p><div class="insight-list" id="insights"></div></div>
+ </div>
+
+ <div class="panel" style="margin-top:16px">
+  <div class="section-head"><div><h3>Ranking dan Detail Nilai</h3><p class="sub" style="margin:5px 0 0">Urutan mata pelajaran berdasarkan rata-rata tertinggi.</p></div><span class="step-label">ACADEMIC REPORT</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Mata Pelajaran</th><th class="num">Rata-rata</th><th class="num">Predikat</th><th class="num">Status Target</th></tr></thead><tbody id="ranking-table"></tbody></table></div>
+ </div>
+ <div class="result-footer" id="summary-text"></div>
+ <div class="actions no-print">
+  <button class="btn-primary" onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+  <button class="btn-outline" onclick="kembaliInput()">Kembali ke input nilai</button>
+  <button class="btn-light" onclick="resetForm()">Buat perhitungan baru</button>
+ </div>
+</section>
+<footer class="footer">STUDENT ACADEMIC DASHBOARD · SMA NEGERI 1 BANGKALAN<br>Gunakan hasil analisis sebagai bahan evaluasi dan perencanaan belajar.</footer>
+</div>
+
+<script>
+const mapel = {
+ "PAIBD":10,"Pendidikan Pancasila":5,"Bahasa Indonesia":9,"Matematika":3,
+ "Bahasa Inggris":11,"PJOK":6,"Sejarah":3,"Seni dan Budaya":8,
+ "Geografi":4,"Sosiologi":2,"Ekonomi":8,"Bahasa Inggris Tingkat Lanjut":7,
+ "Informatika":5,"Bahasa Madura":10
+};
+const container=document.getElementById("mapel-container");
+const subjectOrder=Object.keys(mapel);
+let chartSubjects=null,chartGrades=null,lastResults=null;
+
+subjectOrder.forEach((nama,index)=>{
+ const card=document.createElement("div");card.className="subject";
+ const top=document.createElement("div");top.className="subject-top";
+ const title=document.createElement("h3");title.textContent=nama;
+ const badge=document.createElement("span");badge.className="tp-badge";badge.textContent=mapel[nama]+" TP";
+ top.append(title,badge);
+ const grid=document.createElement("div");grid.className="tp-grid";
+ for(let i=1;i<=mapel[nama];i++){
+  const wrap=document.createElement("div");wrap.className="tp";
+  const label=document.createElement("label");label.textContent="TP "+i;
+  const input=document.createElement("input");input.type="number";input.min="1";input.max="100";input.step="1";input.placeholder="1–100";input.id=`nilai-${index+1}-${i}`;input.setAttribute("aria-label",`${nama}, TP ${i}`);
+  input.addEventListener("input",function(){if(this.value.length>3)this.value=this.value.slice(0,3);if(Number(this.value)>100)this.value="100";if(this.value!==""&&Number(this.value)<1)this.value="";});
+  wrap.append(label,input);grid.append(wrap);
+ }
+ const avg=document.createElement("div");avg.className="subject-average";avg.id=`avg-${index+1}`;avg.textContent="Rata-rata: belum dihitung";
+ card.append(top,grid,avg);container.append(card);
+});
+
+function predikat(n){
+ if(n>=90)return {grade:"A",label:"Sangat Baik",className:"grade-a"};
+ if(n>=80)return {grade:"B",label:"Baik",className:"grade-b"};
+ if(n>=70)return {grade:"C",label:"Cukup",className:"grade-c"};
+ return {grade:"D",label:"Perlu ditingkatkan",className:"grade-d"};
+}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function hitungRapor(){
+ const nama=document.getElementById("nama").value.trim();
+ const absen=document.getElementById("absen").value.trim();
+ const kelas=document.getElementById("kelas").value.trim();
+ const target=Number(document.getElementById("target").value);
+ if(!nama||!absen||!kelas){alert("Lengkapi nama, nomor absen, dan kelas terlebih dahulu.");return;}
+ if(!Number.isInteger(Number(absen))||Number(absen)<=0){alert("Nomor absen harus berupa bilangan bulat lebih dari 0.");return;}
+ if(!Number.isFinite(target)||target<1||target>100){alert("Target nilai harus berada pada rentang 1–100.");return;}
+ const hasil=[];
+ for(let index=0;index<subjectOrder.length;index++){
+  const namaMapel=subjectOrder[index],jumlah=mapel[namaMapel];let sum=0;
+  for(let i=1;i<=jumlah;i++){
+   const input=document.getElementById(`nilai-${index+1}-${i}`);
+   if(input.value.trim()===""){alert(`Nilai TP ${i} pada ${namaMapel} belum diisi.`);input.focus();return;}
+   const n=Number(input.value);
+   if(!Number.isInteger(n)||n<1||n>100){alert("Setiap nilai TP harus berupa bilangan bulat antara 1–100.");input.focus();return;}
+   sum+=n;
+  }
+  const avg=sum/jumlah;
+  document.getElementById(`avg-${index+1}`).textContent="Rata-rata: "+avg.toFixed(2);
+  hasil.push({nama:namaMapel,nilai:avg,...predikat(avg)});
+ }
+ const rata=hasil.reduce((s,x)=>s+x.nilai,0)/hasil.length;
+ lastResults={hasil,rata,target,nama,absen,kelas};
+ renderDashboard();
+}
+function renderDashboard(){
+ const {hasil,rata,nama,absen,kelas}=lastResults;
+ const target=Number(document.getElementById("dashboard-target").value);
+ if(!Number.isFinite(target)||target<1||target>100){alert("Target nilai harus berada pada rentang 1–100.");document.getElementById("dashboard-target").value=lastResults.target;return;}
+ lastResults.target=target;
+ const sorted=[...hasil].sort((a,b)=>b.nilai-a.nilai),highest=sorted[0],lowest=sorted[sorted.length-1];
+ const achieved=hasil.filter(x=>x.nilai>=target).length;
+ document.getElementById("student-caption").textContent=`${nama} · Absen ${absen} · ${kelas}`;
+ document.getElementById("kpi-average").textContent=rata.toFixed(2);
+ document.getElementById("kpi-average-note").textContent=predikat(rata).label+" · dari "+hasil.length+" mata pelajaran";
+ document.getElementById("kpi-highest").textContent=highest.nama;
+ document.getElementById("kpi-highest-note").textContent="Rata-rata "+highest.nilai.toFixed(2);
+ document.getElementById("kpi-lowest").textContent=lowest.nama;
+ document.getElementById("kpi-lowest-note").textContent="Rata-rata "+lowest.nilai.toFixed(2);
+ document.getElementById("kpi-target").textContent=achieved+"/"+hasil.length;
+ document.getElementById("dashboard-target").value=target;
+ document.getElementById("target-current").textContent=rata.toFixed(2);
+ document.getElementById("target-number").textContent=target.toFixed(0);
+ const progress=Math.min(100,(rata/target)*100);
+ document.getElementById("target-fill").style.width=progress+"%";
+ document.getElementById("target-left").textContent=progress.toFixed(1)+"% dari target";
+ const gap=target-rata;
+ document.getElementById("target-gap").textContent=gap>0?"Kurang: "+gap.toFixed(2):"Melampaui: "+Math.abs(gap).toFixed(2);
+ document.getElementById("target-status").textContent=gap>0?`Rata-rata masih perlu meningkat ${gap.toFixed(2)} poin untuk mencapai target. Prioritaskan mata pelajaran yang nilainya masih di bawah target.`:`Target akademik tercapai. Rata-rata saat ini telah ${gap<0?"melampaui target sebesar "+Math.abs(gap).toFixed(2)+" poin":"tepat mencapai target"}. Pertahankan konsistensi belajar.`;
+ const counts={A:0,B:0,C:0,D:0};hasil.forEach(x=>counts[x.grade]++);
+ if(chartSubjects)chartSubjects.destroy();
+ if(chartGrades)chartGrades.destroy();
+ if(typeof Chart!=="undefined"){
+  chartSubjects=new Chart(document.getElementById("subjectChart"),{type:"bar",data:{labels:hasil.map(x=>x.nama),datasets:[{label:"Rata-rata",data:hasil.map(x=>Number(x.nilai.toFixed(2))),backgroundColor:hasil.map(x=>x.nilai>=target?"#36a879":"#438bb4"),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw.toFixed(2)}`}}},scales:{x:{min:0,max:100,grid:{color:"#edf2f5"},ticks:{font:{size:9}}},y:{grid:{display:false},ticks:{font:{size:9}}}}}});
+  chartGrades=new Chart(document.getElementById("gradeChart"),{type:"doughnut",data:{labels:["A · Sangat Baik","B · Baik","C · Cukup","D · Perlu ditingkatkan"],datasets:[{data:[counts.A,counts.B,counts.C,counts.D],backgroundColor:["#36a879","#438bb4","#e6b653","#d97878"],borderWidth:3,borderColor:"#fff"}]},options:{responsive:true,maintainAspectRatio:false,cutout:"66%",plugins:{legend:{position:"bottom",labels:{boxWidth:10,padding:13,font:{size:9}}}}}});
+ }else{
+  document.getElementById("subjectChart").parentElement.innerHTML='<div class="empty-state">Grafik memerlukan koneksi internet untuk memuat pustaka grafik.</div>';
+  document.getElementById("gradeChart").parentElement.innerHTML='<div class="empty-state">Grafik memerlukan koneksi internet untuk memuat pustaka grafik.</div>';
+ }
+ const below=hasil.filter(x=>x.nilai<target).sort((a,b)=>a.nilai-b.nilai);
+ const insights=[];
+ insights.push({title:"Kekuatan akademik",text:`Nilai tertinggi terdapat pada ${highest.nama} dengan rata-rata ${highest.nilai.toFixed(2)}. Pertahankan strategi belajar yang sudah efektif.`});
+ insights.push({title:"Prioritas peningkatan",text:below.length?`${below.slice(0,3).map(x=>x.nama+" ("+x.nilai.toFixed(2)+")").join(", ")} menjadi prioritas untuk ditingkatkan menuju target ${target}.`:"Seluruh mata pelajaran telah mencapai target yang ditentukan."});
+ insights.push({title:"Konsistensi hasil",text:`${achieved} dari ${hasil.length} mata pelajaran (${(achieved/hasil.length*100).toFixed(1)}%) sudah mencapai target.`});
+ insights.push({title:"Saran belajar",text:"Buat jadwal belajar mingguan, tinjau kembali TP dengan nilai yang lebih rendah, dan lakukan latihan berkala untuk memantau perkembangan."});
+ document.getElementById("insights").innerHTML=insights.map(x=>`<div class="insight"><strong>${x.title}</strong><span>${x.text}</span></div>`).join("");
+ document.getElementById("ranking-table").innerHTML=sorted.map((x,i)=>`<tr><td><span class="rank">${i+1}</span></td><td>${safeText(x.nama)}</td><td class="num">${x.nilai.toFixed(2)}</td><td class="num"><span class="grade ${x.className}">${x.grade} · ${x.label}</span></td><td class="num">${x.nilai>=target?'<span style="color:#238052;font-weight:800">Tercapai</span>':'<span style="color:#a27625;font-weight:800">Belum tercapai</span>'}</td></tr>`).join("");
+ document.getElementById("summary-text").textContent=`Ringkasan: ${nama} memperoleh rata-rata keseluruhan ${rata.toFixed(2)} dengan predikat ${predikat(rata).grade} (${predikat(rata).label}). Mata pelajaran dengan capaian tertinggi adalah ${highest.nama}, sedangkan yang perlu mendapat perhatian lebih adalah ${lowest.nama}. Analisis ini merupakan estimasi berdasarkan rata-rata nilai TP yang dimasukkan, bukan nilai rapor resmi sekolah.`;
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("dashboard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("dashboard-target").addEventListener("change",()=>{if(lastResults)renderDashboard();});
+function kembaliInput(){document.getElementById("input-section").scrollIntoView({behavior:"smooth"});}
+function resetForm(){
+ if(!confirm("Hapus identitas dan seluruh nilai yang telah dimasukkan?"))return;
+ ["nama","absen","kelas"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("target").value=85;
+ document.querySelectorAll(".tp input").forEach(x=>x.value="");
+ document.querySelectorAll(".subject-average").forEach(x=>x.textContent="Rata-rata: belum dihitung");
+ document.getElementById("dashboard").style.display="none";
+ if(chartSubjects){chartSubjects.destroy();chartSubjects=null;}
+ if(chartGrades){chartGrades.destroy();chartGrades=null;}
+ lastResults=null;window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
